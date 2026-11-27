@@ -195,7 +195,7 @@ Use `00_src/make_plots.R` (if available) to generate visualizations.
 
 | Issue | Solution |
 | ------- | ---------- |
-| BEAVE fails with normalized distance | Use hamming distance; ensure thresholds are whole numbers (10, 5) |
+| BEAVE fails clustering | Use hamming distance for benchmark; ensure thresholds are whole numbers (10, 5), with normalized distance you need normalized thresholds |
 | cgMLST-dists returns all zeros | Convert 0s to 2s in profile files |
 | HierCC rejects profiles | Use string format (`profiles_str/`) without underscores |
 | Memory exhaustion on HPC | Reduce dataset size or increase `--mem` in SLURM script |

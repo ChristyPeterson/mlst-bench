@@ -1,4 +1,4 @@
-# Beave Benchmarking Repository README
+# MLST tool benchmarking README
 
 ## Overview
 

@@ -165,9 +165,8 @@ Edit `00_src/bench_config.yaml` to:
 
 Different tools require different profile formats:
 
-- **Integer format** (`profiles_int/`): cgMLST-dists, some tools
-- **String format** (`profiles_str/`): HierCC, ReporTree
-- **Profile_dists format** (`profiles/`): Special format for profile_dists
+- **Integer format** (`00_data/int/`): cgMLST-dists, profile_dists
+- **String format** (`00_data/str/`): HierCC, ReporTree
 
 The pipeline automatically uses the correct format per tool.
 

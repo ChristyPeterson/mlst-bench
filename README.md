@@ -165,9 +165,8 @@ Edit `00_src/bench_config.yaml` to:
 
 Different tools require different profile formats:
 
-- **Integer format** (`profiles_int/`): cgMLST-dists, some tools
-- **String format** (`profiles_str/`): HierCC, ReporTree
-- **Profile_dists format** (`profiles/`): Special format for profile_dists
+- **Integer format** (`00_data/int/`): cgMLST-dists, profile_dists
+- **String format** (`00_data/str/`): HierCC, ReporTree
 
 The pipeline automatically uses the correct format per tool.
 
@@ -196,7 +195,7 @@ Use `00_src/make_plots.R` (if available) to generate visualizations.
 
 | Issue | Solution |
 | ------- | ---------- |
-| BEAVE fails with normalized distance | Use hamming distance; ensure thresholds are whole numbers (10, 5) |
+| BEAVE fails clustering | Use hamming distance for benchmark; ensure thresholds are whole numbers (10, 5), with normalized distance you need normalized thresholds |
 | cgMLST-dists returns all zeros | Convert 0s to 2s in profile files |
 | HierCC rejects profiles | Use string format (`profiles_str/`) without underscores |
 | Memory exhaustion on HPC | Reduce dataset size or increase `--mem` in SLURM script |

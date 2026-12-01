@@ -2,91 +2,75 @@ global:
   warmup: 1
   output_dir: 03_hyperfine-runs/
   continue_on_error: true        # don't abort the grid on a failed run
-  thresholds: "0,5,10,20,50"
 
 datasets:
   - name: "100"
     variants:
       int:
         profiles: 00_data/int/profiles_100x5000.tsv
-        matrix: 00_data/int/matrix_100x5000.tsv
         query: 00_data/int/query.tsv
       str:
         profiles: 00_data/str/profiles_100x5000.tsv
-        matrix: 00_data/str/matrix_100x5000.tsv
     runs: 10
     tier: small
   - name: "500"
     variants:
       int:
         profiles: 00_data/int/profiles_500x5000.tsv
-        matrix: 00_data/int/matrix_500x5000.tsv
         query: 00_data/int/query.tsv
       str:
         profiles: 00_data/str/profiles_500x5000.tsv
-        matrix: 00_data/str/matrix_500x5000.tsv
     runs: 10
     tier: small
   - name: "1000"
     variants:
       int:
         profiles: 00_data/int/profiles_1000x5000.tsv
-        matrix: 00_data/int/matrix_1000x5000.tsv
         query: 00_data/int/query.tsv
       str:
         profiles: 00_data/str/profiles_1000x5000.tsv
-        matrix: 00_data/str/matrix_1000x5000.tsv
     runs: 10
     tier: small
   - name: "5000"
     variants:
       int:
         profiles: 00_data/int/profiles_5000x5000.tsv
-        matrix: 00_data/int/matrix_5000x5000.tsv
         query: 00_data/int/query.tsv
       str:
         profiles: 00_data/str/profiles_5000x5000.tsv
-        matrix: 00_data/str/matrix_5000x5000.tsv
     runs: 10
     tier: small
   - name: "10000"
     variants:
       int:
         profiles: 00_data/int/profiles_10000x5000.tsv
-        matrix: 00_data/int/matrix_10000x5000.tsv
         query: 00_data/int/query.tsv
       str:
         profiles: 00_data/str/profiles_10000x5000.tsv
-        matrix: 00_data/str/matrix_10000x5000.tsv
     runs: 5
     tier: large
   - name: "25000"
     variants:
       int:
         profiles: 00_data/int/profiles_25000x5000.tsv
-        matrix: 00_data/int/matrix_25000x5000.tsv
         query: 00_data/int/query.tsv
       str:
         profiles: 00_data/str/profiles_25000x5000.tsv
-        matrix: 00_data/str/matrix_25000x5000.tsv
     runs: 3
     tier: large
   - name: "50000"
     variants:
       int:
         profiles: 00_data/int/profiles_50000x5000.tsv
-        matrix: 00_data/int/matrix_50000x5000.tsv
         query: 00_data/int/query.tsv
       str:
         profiles: 00_data/str/profiles_50000x5000.tsv
-        matrix: 00_data/str/matrix_50000x5000.tsv
     runs: 3
     tier: large
   - name: "100000"
     variants:
       int:
         profiles: 00_data/int/profiles_100000x5000.tsv
-        query: 00_data/int/query.tsv
       str:
         profiles: 00_data/str/profiles_100000x5000.tsv
     runs: 3
@@ -144,13 +128,6 @@ tools:
     sif: "00_src/grapetree.sif"
     command: "singularity exec {sif} grapetree {thread_flag} {threads} --profile {profiles} --method distance --matrix symmetric --missing 2 2> {tmp}/tool.err > {tmp}/out.tsv"
 
-  - name: GAS
-    stage: clustering
-    variant: int
-    supports_threads: false
-    sif: "00_src/gas.sif"
-    command: "singularity exec {sif} gas mcluster --matrix {matrix} --outdir {tmp}/out.tsv --thresholds 500,100,50,10 --method average --force 2> {tmp}/tool.err"
-
   - name: pdGAS
     stage: pipeline
     variant: int
@@ -172,7 +149,7 @@ tools:
     variant: str
     supports_threads: false
     thread_flag: "--n_proc"
-    sif: "00_src/reportree_latest.sif"
+    sif: "00_src/reportree.sif"
     command: "singularity exec {sif} reportree.py -a {profiles} -out {tmp}/run --analysis HC --HC-threshold average-10,average-50,average-100,average-500 --missing-code empty 2> {tmp}/tool.err"
 
   - name: beave-cluster

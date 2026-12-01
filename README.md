@@ -1,4 +1,4 @@
-# Beave Benchmarking Repository README
+# wg and cg MLST Benchmarking Repository README
 
 ## Overview
 
